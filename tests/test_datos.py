@@ -22,6 +22,13 @@ def test_quita_tiempos_imposibles():
     assert limpiar(df)["tiempo_resp_s"].min() > 0
 
 
+def test_quita_filas_con_nulos_clave():
+    df = eventos(tipo_evento=[None, "sabotaje"])
+    limpio = limpiar(df)
+    assert len(limpio) == 1
+    assert limpio.loc[0, "id_evento"] == "E2"
+
+
 def test_falla_si_falta_columna():
     with pytest.raises(ValueError):
         limpiar(eventos().drop(columns=["provincia"]))
